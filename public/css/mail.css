@@ -1,0 +1,12 @@
+.button-verify{
+    background-color: orchid;
+    color: yellow;
+    font-weight: 20px;
+    width: 300px;
+    height: 40px;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-bottom: 30px;
+}

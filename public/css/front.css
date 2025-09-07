@@ -1,0 +1,1676 @@
+*{
+    margin: 0;
+    padding: 0;
+    /* border: 2px solid black; */
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+    width: 200px;
+    height: 150px;
+}
+/* NAVBAR START */
+
+nav .logo{
+    font-family: 'Pacifico', cursive;
+    letter-spacing: 3px;
+
+}
+nav{
+    display: flex;
+    background-color:#52E0AA;
+    justify-content: space-around;
+    /* padding: 20px 0px; */
+    color: white;
+    height: 80px;
+    align-items: center;
+    
+}
+
+nav ul{
+    display: flex;
+    list-style: none;
+    /* background-color: aliceblue; */
+    width: 40%;
+    justify-content: space-evenly;
+    align-items: center;
+    
+}
+
+ul li a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    padding: 10px;
+    transition: 0.5s;
+    border-radius: 8px;
+    /* kalau em itu font defaultnya */
+}
+nav ul li a:hover{
+    color: #9af2d0;
+    background-color: white;
+    transform: scale(1);
+}
+
+
+
+/* HAMBURGER MENU */
+
+.menu-toggle{
+    display: none;
+    flex-direction: column;
+    height: 20px;
+    /* background-color: black; */
+    justify-content: space-between;
+    position: relative;
+}
+.menu-toggle input{
+    position: absolute;
+    width: 40px;
+    height: 28px;
+    left: -6px;
+    top: -3;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+
+.menu-toggle span{
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.5s ease-in-out;
+}
+
+/* hamnburger menu animation */
+
+.menu-toggle span:nth-child(2){
+    transform-origin: 0 0;
+}
+.menu-toggle span:nth-child(4){
+    transform-origin: 0 100%;
+}
+/* transform default nya itu poros nya ada di tengah  */
+/* bagaimana ccara mindahin porosnya supaya di kiri atau kanan */
+/* solusinya pakai = transform origin : 0 0  = ini itu sumbu x dan y*/
+
+
+
+.menu-toggle input:checked ~ span:nth-child(2){
+    background-color: pink;
+    transform: rotate(45deg) translate(-1px, -1px);
+    
+}
+.menu-toggle input:checked ~ span:nth-child(4){
+    background-color: pink;
+    transform: rotate(-45deg) translate(-1px, 0px);
+    
+}
+.menu-toggle input:checked ~ span:nth-child(3){
+    opacity: 0;
+    transform: scale(0);
+}
+
+/* NAVBAR END */
+
+.container {
+    padding: 20px;
+    
+}
+
+.logo-toko{
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: bold;
+    border: 2px solid black;
+}
+
+
+/* HOME */
+.home{
+    /* color: pink; */
+    width: 100%;
+    display: flow-root;
+}
+.home .home-nav{
+    float: left;
+    border-right: 1px solid black ;
+    padding: 10px;
+}
+.home .home-nav a{
+    display: block;
+    margin-top: 20px;
+    text-decoration: none;
+    font-size: 18px;
+    margin-left: 50px;
+    margin-right: 20px;
+    color: black;
+    border-radius: 8px;
+}
+
+.home .home-nav a:hover{
+   color: #52E0AA;
+    
+}
+
+.home-image-jumbo {
+    width: 950px;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+    object-fit: cover;
+    background-size: cover;
+    margin-left: 300px;
+}
+
+.slider {
+    display: flex;
+    width: 300%; /* karena 3 gambar */
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 950px;
+    height: 300px;
+    object-fit: cover;
+ 
+
+}
+
+/* Dot navigasi */
+.dots {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: #333;
+}
+
+
+
+
+/* FRUITS HOME */
+
+.home-fruits{
+    width: 100%;
+    height: auto;
+    margin-top: 35px;
+    padding-bottom: 30px;
+}
+
+.judul-fruits{
+    margin-top: 30px;
+    margin-left: 23px;
+}
+
+.product-buah {
+    width: 250px;
+    height: auto;
+    background-color: rgb(227, 221, 221);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    text-align: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 23px;
+    position: relative;
+    margin-top: 20px;
+   
+}
+
+.product-buah:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+    /* margin-top: 20px; */
+}
+.product-buah .buah .gambar-nya { 
+    border-bottom: 2px solid black;
+}
+.product-buah .buah img {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    /* margin-left: 5px; */
+    width: 200px;
+    /* height: 150px; */
+
+}
+.product-buah .buah .harga {
+    width: 100%;
+    display: flow-root;
+}
+.product-buah .buah .nama{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-buah .buah .baraha{
+    font-size: 20px;
+    font-weight: bold;
+}
+.product-buah .buah .harga .normal p{
+    float: left;
+    clear: both;  
+}
+
+.product-buah .buah .harga .coret p{
+    float: right;
+    text-decoration:line-through;
+    margin-top: 5px;
+    color: grey;
+    font-size: 15px;
+} 
+
+
+
+
+/* FASHION HOME */
+
+.home-fashion{
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    /* border: 1px solid black; */
+}
+
+.judul-fashion{
+    margin-top: 30px;
+    margin-left: 23px;
+    margin-bottom: 10px; 
+    /* woyy pakai margin yang lain nya juga */
+}
+
+.product-fashion{
+    width: 250px;
+    height: auto;
+    background-color: rgb(227, 221, 221);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    text-align: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 23px;
+    position: relative;
+    margin-top: 20px;
+}
+.product-fashion:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+    /* margin-top: 20px; */
+}
+.product-fashion .fashion .fashion-nya { 
+    border-bottom: 2px solid black;
+}
+.product-fashion .fashion img {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    /* margin-left: 5px; */
+    width: 200px;
+    /* height: 150px; */
+
+}
+
+.product-fashion .fashion .harga2{
+    width: 100%;
+    display: flow-root;
+}
+.product-fashion .fashion .harga2{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-fashion .fashion .nama2{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-fashion .fashion .baraha2{
+    font-size: 20px;
+    font-weight: bold;
+}
+.product-fashion .fashion .harga2 .normal2 p{
+    float: left;
+    clear: both;  
+}
+.product-fashion .fashion .harga2 .coret p{
+    float: right;
+    text-decoration:line-through;
+    margin-top: 5px;
+    font-size: 15px;
+    color: grey;
+} 
+
+
+
+/* ELECTRONIC HOME */
+
+.home-electronic{
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    /* border: 1px solid black; */
+}
+
+.judul-electronic{
+    margin-top: 50px;
+    margin-left: 23px;
+    margin-bottom: 10px; 
+    /* woyy pakai margin yang lain nya juga */
+}
+
+.product-electronic{
+    width: 250px;
+    height: auto;
+    background-color: rgb(227, 221, 221);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    text-align: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 23px;
+    position: relative;
+    margin-top: 20px;
+}
+.product-electronic:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+    /* margin-top: 20px; */
+}
+.product-electronic .electronic .electronic-nya { 
+    border-bottom: 2px solid black;
+}
+.product-electronic .electronic img {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    /* margin-left: 5px; */
+    width: 200px;
+    /* height: 150px; */
+
+}
+
+.product-electronic .electronic .harga3{
+    width: 100%;
+    display: flow-root;
+}
+.product-electronic .electronic .harga3{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-electronic .electronic .nama3{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-electronic .electronic .baraha3{
+    font-size: 20px;
+    font-weight: bold;
+}
+.product-electronic .electronic .harga3 .normal3 p{
+    float: left;
+    clear: both;  
+}
+.product-electronic .electronic .harga3 .coret p{
+    float: right;
+    text-decoration:line-through;
+    font-size: 15px;
+    margin-top: 5px;
+    color: grey;
+} 
+
+/* PETS HOME */
+
+
+.home-pets{
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    /* border: 1px solid black; */
+}
+
+.judul-pets{
+    margin-top: 50px;
+    margin-left: 23px;
+    margin-bottom: 10px; 
+    /* woyy pakai margin yang lain nya juga */
+}
+
+.product-pets{
+    width: 250px;
+    height: auto;
+    background-color: rgb(227, 221, 221);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    text-align: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 23px;
+    position: relative;
+    margin-top: 20px;
+}
+.product-pets:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+    /* margin-top: 20px; */
+}
+.product-pets .pets .pets-nya { 
+    border-bottom: 2px solid black;
+}
+.product-pets .pets img {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    /* margin-left: 5px; */
+    width: 200px;
+    /* height: 150px; */
+
+}
+
+.product-pets .pets .harga4{
+    width: 100%;
+    display: flow-root;
+}
+.product-pets .pets .harga4{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-pets .pets .nama4{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-pets .pets .baraha4{
+    font-size: 20px;
+    font-weight: bold;
+}
+.product-pets .pets .harga4 .normal4 p{
+    float: left;
+    clear: both;  
+}
+.product-pets .pets .harga4 .coret p{
+    float: right;
+    text-decoration:line-through;
+    font-size: 15px;
+    margin-top: 5px;
+    color: grey;
+} 
+
+
+/* TOY HOME */
+
+.home-toys{
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    /* border: 1px solid black; */
+}
+
+.judul-toys{
+    margin-top: 50px;
+    margin-left: 23px;
+    margin-bottom: 10px; 
+    /* woyy pakai margin yang lain nya juga */
+}
+
+.product-toys{
+    width: 250px;
+    height: auto;
+    background-color: rgb(227, 221, 221);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    text-align: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 23px;
+    position: relative;
+    margin-top: 20px;
+}
+.product-toys:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+    /* margin-top: 20px; */
+}
+.product-toys .toys .toys-nya { 
+    border-bottom: 2px solid black;
+}
+.product-toys .toys img {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    /* margin-left: 5px; */
+    width: 200px;
+    /* height: 150px; */
+
+}
+
+.product-toys .toys .harga5{
+    width: 100%;
+    display: flow-root;
+}
+.product-toys .toys .harga5{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-toys .toys .nama5{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-toys .toys .baraha5{
+    font-size: 20px;
+    font-weight: bold;
+}
+.product-toys .toys .harga5 .normal5 p{
+    float: left;
+    clear: both;  
+}
+.product-toys .toys .harga5 .coret p{
+    float: right;
+    text-decoration:line-through;
+    font-size: 15px;
+    margin-top: 5px;
+    color: grey;
+} 
+
+
+/*  MEDICANE HOME */
+
+.home-medicane{
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    /* border: 1px solid black; */
+}
+
+.judul-medicane{
+    margin-top: 50px;
+    margin-left: 23px;
+    margin-bottom: 10px; 
+    /* woyy pakai margin yang lain nya juga */
+}
+
+.product-medicane{
+    width: 250px;
+    height: auto;
+    background-color: rgb(227, 221, 221);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    text-align: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 23px;
+    position: relative;
+    margin-top: 20px;
+}
+.product-medicane:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+    /* margin-top: 20px; */
+}
+.product-medicane .medicane .medicane-nya { 
+    border-bottom: 2px solid black;
+}
+.product-medicane .medicane img {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    /* margin-left: 5px; */
+    width: 200px;
+    /* height: 150px; */
+
+}
+
+.product-medicane .medicane .harga6{
+    width: 100%;
+    display: flow-root;
+}
+.product-medicane .medicane .harga6{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-medicane .medicane .nama6{
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.product-medicane .medicane .baraha6{
+    font-size: 20px;
+    font-weight: bold;
+}
+.product-medicane .medicane .harga6 .normal6 p{
+    float: left;
+    clear: both;  
+}
+.product-medicane .medicane .harga6 .coret p{
+    float: right;
+    text-decoration:line-through;
+    font-size: 15px;
+    margin-top: 5px;
+    color: grey;
+} 
+
+
+
+.btn-produk:hover {
+    background-color: #2980b9;
+}
+
+.btn-wishlist {
+    background-color: #e74c3c;
+    height: 40px;
+}
+
+.btn-wishlist:hover {
+    background-color: #c0392b;
+}
+
+.btn-checkout {
+    background-color: #2ecc71;
+    /* height: 35px; */
+}
+
+.btn-checkout:hover {
+    background-color: #27ae60;
+}
+
+
+
+
+.about{
+    /* background-color: blueviolet; */
+    width: 100%;
+    padding: 20px;
+    display: flow-root;
+    margin-top: 30px;
+
+
+}
+.about .about-h1{
+    margin-left: 50px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: #52E0AA;
+
+}
+.about .about-our-story p {
+    line-height: 30px;
+    text-align: justify;
+    margin-left: 25px;
+    margin-top: 20px;
+    
+}
+
+.about-our-story{
+    float: left;
+    width: 700px;
+    /* background-color: grey; */
+    padding-right: 30px;
+    border-radius: 8px;
+    margin-left: 30px;
+}
+.about-image{
+    float: right;
+    width: 612px;
+}
+.about img {
+    width: 500px;
+    height: 500px;
+    box-shadow: 4px 4px 4px 4px rgba(0, 0, 0, 0.3);
+    margin-left: 100px;
+}
+.about-team{
+    width: 100%;
+    height: auto;
+    display: flow-root;
+    margin-top: 10px;
+}
+.about-team-header{
+    text-align: center;
+    width: 300px;
+    margin: 100px auto 40px;
+    color: #52E0AA;
+
+}
+.about-person{
+    width: 250px;
+    height: auto;
+    margin: 30px 45px;
+    float: left;
+    display: flow-root;
+    padding: 15px 25px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #F5F5F5;
+    color: black;
+    border: 2px solid #52E0AA;
+   
+}
+.about-person h1, p{
+    margin-top: 10px;
+}
+.about-person:hover{
+    background-color: azure;
+    color:#52E0AA;
+    transition: 1s;
+}
+
+.image-about{
+    /* border-radius: 10px; */
+    overflow: hidden;
+}
+.image-about img{
+    width: 250px;
+    height: 250px;
+    margin-right: 10px;
+}
+
+.bungkus-testimony{
+    /* border: 2px solid black; */
+    width: 100%;
+    height: auto;
+    padding: 20px;
+    box-sizing: border-box;
+    /* background-color: #34d399; */
+    margin-top: 100px;
+    border-radius: 8px;
+}
+.bungkus-testimony h1{
+    text-align: center;
+    margin-bottom: 50px;
+    color: #34d399;
+    margin-top: 30px;
+    
+}
+
+.testimony-product{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background-image: linear-gradient(to left, #52E0AA, rgb(16, 251, 118));
+    padding: 20px;
+    width: 90%;
+    max-width: 1300px;
+    border-radius: 15px;
+    margin: 50px auto 30px;
+    border: 4px solid #52E0AA;   
+   
+}
+.comment-testimony{
+    width: 600px;
+}
+.comment-testimony p{
+    text-align: justify;
+    line-height: 25px;
+    letter-spacing: 1px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+.testimony-product .image-testimony img{
+    width: 200px;
+    height: 150px;
+    border-radius: 15px;
+}
+
+.container-distributor{
+    width: 100%;
+    /* border: 2px solid black; */
+    height: auto;
+    display: flex;
+    margin-top: 30px;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 30px 0px;
+}
+.container-distributor h1{
+    text-align: center;
+    color: #52E0AA;
+    margin-top: 100px;
+    border: 4px solid black;
+   
+}
+.pembungkus-distributor{
+    /* width: 300px; */
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    padding: 5px 20px;
+    box-sizing: border-box;
+    justify-content: center;
+    border-radius: 8px;
+    /* gap: 20px; */   
+    border: 1px solid #00aa6c;
+    transition: .1s ease-in-out;
+}
+.pembungkus-distributor:hover{
+    border: 4px solid #52E0AA;
+    
+}
+
+
+
+.pembungkus-distributor .image-distributor img{
+    width: 200px;
+    height: 200px;
+}
+.header-h1{
+    text-align: center;
+    color: #52E0AA;
+    /* margin-bottom: 30px */
+    margin-top: 100px;
+}
+.nama-distributor{
+    background-color: #52E0AA;
+    width: 200px;
+    height: 50px;
+    margin-top: -5px;
+}
+.nama-distributor p{
+    font-size: 12px;
+    text-align: center;
+    line-height: 80px;
+    font-weight: bold;
+    color: white;
+    margin-top: -18px;
+}
+
+
+.container-partner{
+    display: flex;
+    justify-content: space-evenly;
+    padding: 10px;
+    box-sizing: border-box;
+    transition: all 1s ease;
+}
+.container-partner:hover{
+    border: 5px solid #52E0AA;
+}
+
+.partner-h1{
+    text-align: center;
+    color: #52E0AA;
+    padding-bottom: 30px;
+    padding-top: 100px;
+    margin-top: 50px;
+    
+}
+
+.image-partner{
+    /* border: 2px solid #52E0AA; */
+    width: 750px;
+    margin-right: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    /* padding: 20px; */
+    box-sizing: border-box;
+    justify-content: center;
+    /* gap: 0px 20px; */
+    /* margin: 0 auto; */
+    
+}
+
+.image-partner .jumbo-image img{
+    width: 645px;
+    height: 400px;
+    border: 2px solid black;
+ 
+}
+.image-partner .thumbnail {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    padding: 20px;
+    justify-content: center;
+    width: 100%;
+    align-content: flex-start;
+}
+.image-partner .thumbnail img{
+    margin: 5px;
+    width: 120px;
+}
+
+.container-partner .partner-text{
+    width: 550px;
+    line-height: 25px;
+    text-align: justify;
+    margin-right: 40px;
+    /* font-weight: bold; */
+}
+.partner-text p{
+    margin-bottom: 30px;
+}
+ 
+
+/* CONTACT */
+
+.contact-text{
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact {
+  display: flex;
+  gap: 30px;
+  max-width: 1300px;
+  margin: auto;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  width: 100%;
+
+}
+
+.contact-info {
+  background-color: white;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+  padding: 30px;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 350px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  margin-left: -20px;
+  transition: .3s;
+
+}
+.contact-info:hover{
+    border: 2px solid #52E0AA;
+
+}
+
+.info-box {
+  margin-bottom: 30px;
+}
+
+.icon {
+  font-size: 24px;
+  background-color: #d1f4e2;
+  color: #00aa6c;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+h3 {
+  margin: 0 0 10px;
+}
+
+.contact-form {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+  flex-grow: 1;
+  min-width: 300px;
+  transition: .3s;
+}
+.contact-form:hover{
+    border: 2px solid #52E0AA;
+    
+}
+
+.input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  flex: 1 1 calc(33.333% - 10px);
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+textarea {
+  width: 100%;
+  height: 300px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  resize: none;
+}
+
+button {
+  background-color: #00c28e;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  float: right;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 20px 0;
+}
+
+/* SIGN IN */
+
+.login-container {
+  display: flex;
+  width: 100%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-top: 30px;
+  height: 600px;
+  transition: .3s ease-in;
+  border-radius: 8px;
+}
+.login-container:hover{
+    border: 2px solid #52E0AA;
+
+}
+
+.logo-section {
+  flex: 1;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.logo-section img {
+  width: 500px;
+  height: 500px;
+}
+
+.form-section {
+  flex: 1;
+  padding: 40px;
+}
+
+.form-section h2 {
+  font-size: 50px;
+  text-align: center;
+  margin-bottom: 80px;
+
+  
+}
+
+.form-section p {
+  color: #555;
+  margin-bottom: 60px;
+  margin-left: 50px;
+  margin-top: -40px;
+}
+
+.sign-form input {
+  display: block;
+  width: 500px;
+  padding: 12px;
+  margin-bottom: 50px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  font-size: 16px;
+  margin-left: 60px;
+  
+}
+
+.sign-button {
+  background-color: #34d399;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 500px;
+  margin-left: 60px;
+
+}
+
+button:hover {
+  background-color: #10b981;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.links{
+    width: 100%;
+    display: flow-root;
+    margin-top: 70px;
+    
+    
+}
+.links a{
+    text-decoration: none;
+    color: #52E0AA;
+}
+.links .option-forget {
+    float: left;
+    text-decoration: none;
+    margin-left: 50px;
+}
+.links .option-sign-up {
+    float: right;
+    text-decoration: none;
+    margin-right: 50px;
+}
+
+
+.links a:hover {
+    text-decoration: underline;
+    color: #34d399;
+}
+
+
+/* Footer */
+
+.footer-main{
+    width: 100%;
+    height: 300px;
+    background-color: #52E0AA;
+    margin-top: 400px;
+    color: white;
+    padding: 10px;
+    display: flow-root;
+}
+.footer-navbar{
+   margin: 20px;
+   float: left;
+   /* background-color: blueviolet; */
+   padding: 10px;
+   margin-left: 200px;
+}
+.footer-navbar a{
+    display: block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+}
+.footer-support{
+   margin: 20px;
+   float: left;
+   /* background-color: blueviolet; */
+   padding: 10px;
+   margin-left: 80px;
+   text-align: center;
+}
+.footer-support a{
+    display: block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: white;
+}
+.footer-contact{
+   margin: 20px;
+   float: left;
+   /* background-color: blueviolet; */
+   padding: 10px;
+   margin-left: 100px;
+}
+.footer-contact a{
+    display: block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+}
+.footer-other{
+   margin: 20px;
+   float: left;
+   /* background-color: blueviolet; */
+   padding: 10px;
+   margin-left: 120px;
+}
+.footer-other a{
+    display: block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+}
+.coppy{
+    background-color: #52E0AA;
+    width: 100%;
+    margin-top: -10px;
+    height: auto;
+    border-top: 2px solid rgba(0, 0, 0, 0.2);
+}
+.coppy h2{
+    text-align: center;
+    font-size: 18px;
+    color: white;
+    padding: 20px;
+}
+
+/* DETAIL PRODUCT */
+
+
+.container-detail-product{
+    /* border: 5px solid #52E0AA; */
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-around;
+}
+.detail-h1{
+    /* border: 5px solid #52E0AA; */
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    color: #52E0AA;
+    font-size: 40px;
+    
+}
+.product-kanan{
+    /* border: 1px solid #52E0AA; */
+    padding: 20px;
+    box-sizing: border-box;
+    width: 700px;
+    display: flex;
+    flex-wrap: wrap;
+    
+}
+
+.product-kanan .jumbo-image{
+    border: 5px solid #52E0AA;
+    padding: 20px;
+    height: 400px;
+    width: 800px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+
+}
+.jumbo-image .img-utama{
+    width: 600px;
+    height: 350px;
+    border-radius: 8px;
+}
+.child-image{
+    border: 5px solid #52E0AA;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    /* height: auto; */
+    border-radius: 10px;
+}
+
+.child-image img {
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    border: 2px solid black; 
+}
+
+.button-back {
+    background-color: #52E0AA;
+    text-decoration: none;
+    margin-top: 30px;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    
+    
+}
+
+.product-kiri {
+    /* border: 5px solid #52E0AA; */
+    padding: 20px;
+    box-sizing: border-box;
+    width: 500px;
+}
+
+.product-kiri h1{
+    color: #52E0AA;
+    font-size: 50px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+.product-kiri p{
+    line-height: 30px;
+    font-size: 18px;
+    text-align: justify;
+    margin-top: 30px;
+}
+
+.product-kiri .stock{
+    color: #52E0AA;
+    font-size: 30px;
+    font-weight: bold;
+}
+.product-kiri .coret{
+    margin-top: -45px;
+    margin-left: 230px;
+    color: #00c28e;
+    opacity: 0.3;
+    font-weight: bold;
+    text-decoration: line-through;
+}
+
+.tombol-all{
+    width: 450px;
+    height: 100px;
+    /* border: 1px solid black; */
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+.tombol-all .checkout {
+    
+    /* border: 1px solid black; */
+    padding: 10px;
+    width: 140px;
+    border-radius: 10px;
+    background-color: blue;
+    cursor: pointer;
+  
+    
+}
+
+.tombol-all .whistlist {
+    
+    border-radius: 10px;
+    padding: 10px;
+    width: 140px;
+    /* border: 1px solid black; */
+    background-color: red;
+    cursor: pointer;
+}
+
+.tombol-all .keranjang{
+    padding: 10px;
+    border-radius: 10px;
+    /* border: 1px solid black; */
+    width: 140px;
+    background-color: rgb(240, 240, 6);
+    cursor: pointer;
+    
+}
+
+.tombol-all  a{
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+
+
+
+@media screen and (max-width: 768px){
+    nav ul{
+        width: 50%;
+    }
+    .home{
+        display: flow-root;
+    }
+
+    .home .home-nav{
+        margin-left: -50px;
+        float: left;
+    }
+    .home .home-image-jumbo img {
+        width: 450px;
+        margin-right: -100px;
+        float: right;
+        height: 200px;
+    }
+    .product-buah{
+        margin-left: 35px;
+    }
+    .product-fashion {
+        margin-left: 35px;
+        
+    }
+    .product-electronic{
+        margin-left: 35px;
+    }
+    .product-pets{
+        margin-left: 35px;
+    }
+    .product-toys{
+        margin-left: 35px;
+    }
+    .product-medicane{
+        margin-left: 35px;
+    }
+    .footer-main{
+        width: 100%;
+        display: flow-root;
+    }
+    .footer-navbar{
+        font-size: 10px;
+        margin-left: 45px;
+    }
+    .footer-support{
+        font-size: 10px;
+        margin-left: 10px;
+    }
+    .footer-contact{
+        font-size: 10px;
+        margin-left: 20px;
+    }
+    
+    .footer-other{
+        font-size: 10px;
+        margin-left: 20px;
+
+    }
+    .about .about-h1{
+        margin-left: 200px;
+        margin-top: -20px;
+    }
+    .about-our-story{
+        width: 580px;
+        margin-left: -10px;
+        margin-bottom: 50px;
+    }
+    .about-image img{
+        width: 400px;
+        height: 400px;
+        margin-left: 130px;
+        
+    }
+    .about-team-header{
+        margin: 40px auto;
+    }
+    .about-person{
+        width: 220px;
+        height: auto;
+        margin-left: 33px;
+    }
+    .about-person img{
+        width: 165px;
+        height: 180px;
+    }
+    /* conatct */
+    .contact {
+        width: 800px;
+        flex-direction: column;
+        gap: 20px;
+        
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group input {
+        flex: 1 1 100%;
+    }
+
+    .contact-form {
+        width: 500px;
+        padding: 20px;
+        margin-left: 30px;
+
+    }
+
+    .contact-info {
+        width: 100%;
+        max-width: 500px;
+        /* margin-right00px; */
+        margin-left: 30px;
+        /* background-color: #00c28e; */
+    }
+
+    button {
+        width: 100%;
+        float: none;
+    }
+    .login-container {
+        flex-direction: column;
+        height: auto;
+
+    }
+    .form-section{
+        margin-top: 50px;
+        /* margin-bottom: 300px; */
+    }
+    .login-container h2{
+        text-align: center;
+        margin-top: 10px;
+        font-size: 25px;
+    }
+    .logo-section img{
+        width: 300px;
+        height: 300px;
+        border-radius: 8px;
+        overflow: hidden;
+        margin: auto;
+    }
+
+    .login-container input{
+        width: 440px;
+    }
+    .login-container .actions button {
+        width: 440px;
+    }
+
+
+    .logo-section, .form-section {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .sign-button{
+        width: 100%;
+    }
+
+    .links {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+    
+}
+
+@media screen and (max-width: 576px){
+    nav ul {
+        /* display: none; */
+        position: absolute;
+        right: 0;
+        top: 0;
+        flex-direction: column;
+        background-color: #52E0AA;
+        justify-content: center ;
+        /* align-content: center; */
+        z-index: 1;
+        opacity: 0.7;
+        width: 100%;
+        transition: all 1s;
+        opacity: 0;
+        /* yang ngebedain */
+        height: 40vh;
+        gap: 35px;
+        margin-top: 80px;
+        transform: translateX(100%);
+        /* transform: translateY(-100%); */
+        
+    }
+
+    nav ul.slide{
+        opacity: 0.7;
+        transform:  translateX(0);
+    }
+    .menu-toggle{
+        display: flex;
+    }
+}
